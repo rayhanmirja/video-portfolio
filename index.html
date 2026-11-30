@@ -52,6 +52,12 @@
   .frame.frame--tall { --ratio: 177.78%; background: #000; }
   .frame > video.frame__img { object-fit: contain; background: #000; }
   .frame.frame--shot { --ratio: 62.5%; }
+  .frame.frame--43 { --ratio: 75%; background: #000; }
+  #motion .rows { margin-top: 32px; border: 1px solid var(--hair); border-radius: 4px; padding: 8px 20px; }
+  #motion .rows > li:first-child { padding-top: var(--s-4); }
+  #motion .rows > li:last-child { border-bottom: 0; }
+  #motion .rows > li > p { color: var(--p-muted); }
+  @media (min-width: 640px) and (max-width: 1023px) { #motion .grid > .span-5 { grid-column: 1 / -1; } #motion .grid > .frame--43 { grid-column: 1 / -1; } }
   .rows__value .ic { margin-right: var(--s-2); }
   /* the two vertical cuts stay side by side at every width, each on the column lines */
   /* three vertical videos: beside the words from 1280, under them below that, three across down to a tablet */
@@ -201,6 +207,7 @@
           </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="#motion">Motion</a></div>
       <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
       <div class="nav__item"><a class="nav__link" href="#youtube">YouTube</a></div>
       <div class="nav__item"><a class="nav__link" href="#tools">Tools</a></div>
@@ -257,6 +264,29 @@
         <figure class="frame frame--photo frame--film span-4">
           <video class="frame__img" controls playsinline preload="none" poster="media/bts-16x9.jpg" aria-label="Behind the edit: the car film and its timeline, 45 seconds">
             <source src="media/bts-16x9.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="motion" aria-labelledby="motion-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="motion-h">Motion graphics on a music edit</h2>
+            <p>A 10-second Smooth Criminal edit in black, white and one red, every hit cut on the snare.</p>
+          </div>
+          <ul class="rows">
+            <li><span class="rows__name">Lyrics behind the dancer</span><p>A person matte on every frame cuts him out of the type</p></li>
+            <li><span class="rows__name">Hand-drawn red outlines</span><p>Built from the matte and redrawn every 2 frames</p></li>
+            <li><span class="rows__name">Kinetic lyrics and flashes</span><p>Slams, a brush word, a write-on and negative frames</p></li>
+          </ul>
+        </div>
+        <figure class="frame frame--photo frame--43 span-6 start-7">
+          <video class="frame__img" controls playsinline preload="none" poster="media/reel4-4x3.jpg" aria-label="Smooth Criminal motion graphics edit, 10 seconds">
+            <source src="media/reel4-4x3.mp4" type="video/mp4">
           </video>
         </figure>
       </div>
@@ -361,7 +391,7 @@
           <li><span class="rows__name">Cutting and slow motion</span><span class="rows__value"><img class="ic ic-20" loading="lazy" src="assets/icons/davinciresolve.svg" alt="" width="20" height="20">Resolve</span></li>
           <li><span class="rows__name">Node grades</span><span class="rows__value"><img class="ic ic-20" loading="lazy" src="assets/icons/davinciresolve.svg" alt="" width="20" height="20">Resolve</span></li>
           <li><span class="rows__name">Sound design and mixing</span><span class="rows__value"><img class="ic ic-20" loading="lazy" src="assets/icons/davinciresolve.svg" alt="" width="20" height="20">Fairlight</span></li>
-          <li><span class="rows__name">Push-ins and captions</span><span class="rows__value"><img class="ic ic-20" loading="lazy" src="assets/icons/davinciresolve.svg" alt="" width="20" height="20">Fusion</span></li>
+          <li><span class="rows__name">Mattes, titles and captions</span><span class="rows__value"><img class="ic ic-20" loading="lazy" src="assets/icons/davinciresolve.svg" alt="" width="20" height="20">Fusion</span></li>
           <li><span class="rows__name">Edits for Adobe teams</span><span class="rows__value"><img class="ic ic-20" loading="lazy" src="assets/icons/premiere.svg" alt="" width="20" height="20">Premiere Pro</span></li>
           <li><span class="rows__name">Thumbnails</span><span class="rows__value"><img class="ic ic-20" loading="lazy" src="assets/icons/photoshop.svg" alt="" width="20" height="20">Photoshop</span></li>
           <li><span class="rows__name">Script drafts and research</span><span class="rows__value"><img class="ic ic-20" loading="lazy" src="assets/icons/claude.svg" alt="" width="20" height="20">Claude</span></li>
@@ -388,7 +418,7 @@
         <div class="span-4 stack-4">
           <p class="footer__lede">Video editor in Dhaka, cutting reels, ads and YouTube videos in DaVinci Resolve.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#top">Car film</a></li><li><a href="#work">Japan reel</a></li><li><a href="#work">Engine-sound reel</a></li><li><a href="#work">Lyric reel</a></li><li><a href="#reels">Vertical cuts</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#top">Car film</a></li><li><a href="#work">Japan reel</a></li><li><a href="#work">Engine-sound reel</a></li><li><a href="#work">Lyric reel</a></li><li><a href="#motion">Motion graphics</a></li><li><a href="#reels">Vertical cuts</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#process">Cut</a></li><li><a href="#process">Grade</a></li><li><a href="#process">Captions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>YouTube</h3><ul><li><a href="#youtube">Carfinity</a></li><li><a href="https://www.youtube.com/@carfinityco" target="_blank" rel="noopener">Channel</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Tools</h3><ul><li><a href="#tools">Tools</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
