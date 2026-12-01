@@ -53,6 +53,7 @@
   .frame > video.frame__img { object-fit: contain; background: #000; }
   .frame.frame--shot { --ratio: 62.5%; }
   .frame.frame--43 { --ratio: 75%; background: #000; }
+  .carfinity-intro { margin-bottom: clamp(32px, 4vw, 56px); }
   #motion .rows { margin-top: 32px; border: 1px solid var(--hair); border-radius: 4px; padding: 8px 20px; }
   #motion .rows > li:first-child { padding-top: var(--s-4); }
   #motion .rows > li:last-child { border-bottom: 0; }
@@ -351,7 +352,14 @@
     <div class="wrap">
       <div class="section-head studio-head">
         <h2 id="youtube-h">Every video on Carfinity</h2>
-        <p>Car reviews and explainers in Bangla for YouTube and Facebook, edited end to end. <a class="link" href="https://www.youtube.com/@carfinityco" target="_blank" rel="noopener">See the channel</a></p>
+        <p>Car reviews and explainers in Bangla for YouTube and Facebook, edited end to end, plus a 68-second animated channel intro. <a class="link" href="https://www.youtube.com/@carfinityco" target="_blank" rel="noopener">See the channel</a></p>
+      </div>
+      <div class="grid studio-box carfinity-intro">
+        <figure class="frame frame--photo frame--film span-12">
+          <video class="frame__img" controls playsinline preload="none" poster="media/carfinity-intro-16x9.jpg" aria-label="Carfinity animated channel intro, 68 seconds">
+            <source src="media/carfinity-intro-16x9.mp4" type="video/mp4">
+          </video>
+        </figure>
       </div>
       <div class="grid">
         <a class="tile studio-card span-4" href="https://youtu.be/wqrpCkIse68" target="_blank" rel="noopener">
@@ -420,7 +428,7 @@
         </div>
         <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#top">Car film</a></li><li><a href="#work">Japan reel</a></li><li><a href="#work">Engine-sound reel</a></li><li><a href="#work">Lyric reel</a></li><li><a href="#motion">Motion graphics</a></li><li><a href="#reels">Vertical cuts</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#process">Cut</a></li><li><a href="#process">Grade</a></li><li><a href="#process">Captions</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>YouTube</h3><ul><li><a href="#youtube">Carfinity</a></li><li><a href="https://www.youtube.com/@carfinityco" target="_blank" rel="noopener">Channel</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>YouTube</h3><ul><li><a href="#youtube">Carfinity</a></li><li><a href="#youtube">Channel intro</a></li><li><a href="https://www.youtube.com/@carfinityco" target="_blank" rel="noopener">Channel</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Tools</h3><ul><li><a href="#tools">Tools</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
       </div>
       <p class="studio-giant" aria-hidden="true">Rayhan Mirja</p>
