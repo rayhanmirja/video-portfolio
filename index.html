@@ -58,7 +58,9 @@
   #motion .rows > li:first-child { padding-top: var(--s-4); }
   #motion .rows > li:last-child { border-bottom: 0; }
   #motion .rows > li > p { color: var(--p-muted); }
-  @media (min-width: 640px) and (max-width: 1023px) { #motion .grid > .span-5 { grid-column: 1 / -1; } #motion .grid > .frame--43 { grid-column: 1 / -1; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #motion .grid > .span-5 { grid-column: 1 / -1; } #motion .grid > .frame { grid-column: 1 / -1; } }
+  .motion-second { margin-top: clamp(64px, 7vw, 104px); }
+  @media (max-width: 1023px) { #motion .grid > .frame { margin-top: 24px; } }
   .rows__value .ic { margin-right: var(--s-2); }
   /* the two vertical cuts stay side by side at every width, each on the column lines */
   /* three vertical videos: beside the words from 1280, under them below that, three across down to a tablet */
@@ -276,18 +278,36 @@
       <div class="grid grid--top">
         <div class="span-5">
           <div class="section-head">
-            <h2 id="motion-h">Motion graphics on a music edit</h2>
-            <p>A 10-second Smooth Criminal edit in black, white and one red, every hit cut on the snare.</p>
+            <h2 id="motion-h">Motion graphics on music edits</h2>
+            <p>A 10-second Smooth Criminal edit in black, white and one red, cut to the snare and the kick.</p>
           </div>
           <ul class="rows">
             <li><span class="rows__name">Lyrics behind the dancer</span><p>A person matte on every frame cuts him out of the type</p></li>
-            <li><span class="rows__name">Hand-drawn red outlines</span><p>Built from the matte and redrawn every 2 frames</p></li>
+            <li><span class="rows__name">Red scribble outlines</span><p>Generated from the matte and redrawn every 2 frames</p></li>
             <li><span class="rows__name">Kinetic lyrics and flashes</span><p>Slams, a brush word, a write-on and negative frames</p></li>
           </ul>
         </div>
         <figure class="frame frame--photo frame--43 span-6 start-7">
           <video class="frame__img" controls playsinline preload="none" poster="media/reel4-4x3.jpg" aria-label="Smooth Criminal motion graphics edit, 10 seconds">
             <source src="media/reel4-4x3.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+      <div class="grid grid--top motion-second">
+        <div class="span-5">
+          <div class="section-head">
+            <h3>Basanti lyric animation</h3>
+            <p>A 20-second 2D edit. The 15 drawings come from AI image generation; they are animated in Python and finished in DaVinci Resolve.</p>
+          </div>
+          <ul class="rows">
+            <li><span class="rows__name">Cut-out puppets</span><p>The knock, the fall, the push-up and the turn</p></li>
+            <li><span class="rows__name">Camera and lens</span><p>Line boil, zoom blur and a fisheye peephole</p></li>
+            <li><span class="rows__name">Lyrics in Fusion</span><p>One Text+ node a word, on the sung cue</p></li>
+          </ul>
+        </div>
+        <figure class="frame frame--photo frame--film span-6 start-7">
+          <video class="frame__img" controls playsinline preload="none" poster="media/reel7-16x9.jpg" aria-label="Basanti lyric animation, 20 seconds">
+            <source src="media/reel7-16x9.mp4" type="video/mp4">
           </video>
         </figure>
       </div>
