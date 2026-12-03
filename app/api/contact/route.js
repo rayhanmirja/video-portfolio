@@ -3,7 +3,29 @@
 // Until that is set, the route answers "not-configured" and the form offers to open the
 // visitor's own email app with the message filled in.
 
+import { resolveMx } from "node:dns/promises";
+import { checkAll } from "../../validate";
+
+export const runtime = "nodejs";
+
 const TO = "rayhanmirja.official@gmail.com";
+
+// A domain with no mail server can't receive a reply, so the address is made up or mistyped.
+// If DNS itself is slow or down, let the message through rather than turn away a real person.
+async function domainTakesMail(email) {
+  const domain = email.split("@")[1];
+  try {
+    const mx = await Promise.race([
+      resolveMx(domain),
+      new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error("timeout"), { code: "ETIMEOUT" })), 4000)),
+    ]);
+    return mx.some((r) => r.exchange && r.exchange !== ".");
+  } catch (e) {
+    if (["ENOTFOUND", "ENODATA", "ENONAME", "NXDOMAIN"].includes(e.code)) return false;
+    console.error("contact: mx lookup", domain, e.code || String(e));
+    return true;
+  }
+}
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -21,8 +43,12 @@ export async function POST(request) {
   const need = String(data.need || "Project").trim().slice(0, 100);
   const budget = String(data.budget || "").trim().slice(0, 100);
   const message = String(data.message || "").trim().slice(0, 5000);
-  if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) {
-    return Response.json({ ok: false, error: "missing-fields" }, { status: 400 });
+  const errors = checkAll({ name, email, message });
+  if (!errors.email && !(await domainTakesMail(email.toLowerCase()))) {
+    errors.email = "That email address can't receive mail. Check it for typos.";
+  }
+  if (Object.keys(errors).length) {
+    return Response.json({ ok: false, error: "invalid", fields: errors }, { status: 422 });
   }
 
   const key = process.env.RESEND_API_KEY;

@@ -1,16 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { checkAll, checkEmail, checkMessage, checkName } from "./validate";
 
 // Posts to the site's own /api/contact, which forwards the message to Rayhan's inbox.
 const ENDPOINT = "/api/contact";
 const TO = "rayhanmirja.official@gmail.com";
 
-const fields = {
-  name: "Write your name.",
-  email: "Write an email address with an @, like name@company.com.",
-  message: "Tell me a little about the video you need.",
-};
+const checks = { name: checkName, email: checkEmail, message: checkMessage };
 
 export default function ContactForm() {
   const [errors, setErrors] = useState({});
@@ -28,10 +25,7 @@ export default function ContactForm() {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form));
-    const next = {};
-    if (!data.name?.trim()) next.name = fields.name;
-    if (!/^\S+@\S+\.\S+$/.test(data.email || "")) next.email = fields.email;
-    if (!data.message?.trim()) next.message = fields.message;
+    const next = checkAll(data);
     setErrors(next);
     if (Object.keys(next).length) {
       form.querySelector(`[name="${Object.keys(next)[0]}"]`)?.focus();
@@ -51,12 +45,29 @@ export default function ContactForm() {
       if (res.ok && json.ok) {
         setStatus("sent");
         form.reset();
+      } else if (json.error === "invalid" && json.fields) {
+        setErrors(json.fields);
+        setStatus("idle");
+        form.querySelector(`[name="${Object.keys(json.fields)[0]}"]`)?.focus();
       } else {
         setStatus("failed");
       }
     } catch {
       setStatus("failed");
     }
+  }
+
+  // Once a field has shown an error, check it again when the visitor leaves it.
+  function onBlur(e) {
+    const { name, value } = e.target;
+    if (!errors[name] || !checks[name]) return;
+    setErrors((prev) => {
+      const next = { ...prev };
+      const msg = checks[name](value);
+      if (msg) next[name] = msg;
+      else delete next[name];
+      return next;
+    });
   }
 
   if (status === "sent") {
@@ -69,7 +80,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="form" onSubmit={onSubmit} noValidate>
+    <form className="form" onSubmit={onSubmit} onBlur={onBlur} noValidate>
       <div className="form__row">
         <div className="field">
           <label htmlFor="f-name">Name</label>
