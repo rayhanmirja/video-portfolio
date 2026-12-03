@@ -53,14 +53,15 @@ export const launch = {
 export const siteReel = {
   title: "Launch reel for this site",
   meta: "Motion design · 0:24",
-  text: "A 24 second launch reel for this portfolio, made as one continuous camera move. A button becomes a code editor, the editor becomes a desktop frame, and the real site builds inside it, cut to the beat.",
+  text: "A 24 second launch reel for this portfolio. A button opens into a code editor, the editor becomes a desktop frame, and the real site builds inside it, cut to the beat.",
   src: "/media/site-reel-16x9.mp4",
   poster: "/media/site-reel-16x9.jpg",
   info: [
-    "Built in HyperFrames, HTML and GSAP rendered to video, on one timeline from the first frame to the last.",
-    "The site footage is real. It was filmed in a headless browser with the page's clock frozen and stepped one frame at a time, so every animation lands exactly.",
-    "The code on screen is the site's own: the hero markup from page.js and a counter that runs to its 1,315 lines.",
-    "Every cut sits on a hit in the track, from the click at 2.5 seconds to the drop at 22.3.",
+    "Transitions are morphs and match cuts: the pill grows into a button, the button opens into the code window, the window turns into the desktop frame. Hard cuts are kept for the downbeats.",
+    "Cut to the track at about 73 BPM. The click lands on the button press at 2.5 seconds, the big hits bring in the logo, and the drop cuts to the end card.",
+    "The site was recorded frame by frame at 1440 × 900, so every animation on the page is frame accurate. Keyframed push-ins follow the cursor through it.",
+    "Pixel-block transitions build the page in and hide the long scroll down to the packages.",
+    "Red glow on every edge to match the site, blur-in titles and a glitch on the logo hit.",
     "Delivered at 1920 × 1080, 30 fps.",
   ],
 };
