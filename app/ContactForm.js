@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 
-// Sends through FormSubmit (formsubmit.co) to Rayhan's inbox. The first message ever sent
-// triggers a one-time activation email from FormSubmit that Rayhan must confirm.
-const ENDPOINT = "https://formsubmit.co/ajax/rayhanmirja.official@gmail.com";
+// Posts to the site's own /api/contact, which forwards the message to Rayhan's inbox.
+const ENDPOINT = "/api/contact";
 
 const fields = {
   name: "Write your name.",
@@ -35,15 +34,11 @@ export default function ContactForm() {
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          ...data,
-          _subject: `Portfolio enquiry: ${data.need || "project"}`,
-          _template: "table",
-          _captcha: "false",
-        }),
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(25000),
       });
       const json = await res.json().catch(() => ({}));
-      if (res.ok && String(json.success) === "true") {
+      if (res.ok && json.ok) {
         setStatus("sent");
         form.reset();
       } else {

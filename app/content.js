@@ -173,8 +173,8 @@ export const education = [
 ];
 
 export const skills = [
-  "DaVinci Resolve", "Fusion", "Fairlight", "Motion design", "Kinetic type",
-  "Colour grading", "Sound design", "Premiere Pro", "Photoshop", "Claude",
+  "Motion design", "Kinetic type", "Fusion compositing", "Keyframe animation", "Colour grading",
+  "Sound design", "Fairlight mixing", "Beat-synced editing", "Captions", "Vertical cuts",
 ];
 
 export const process = [
@@ -185,4 +185,4 @@ export const process = [
   { n: "05", title: "Deliver", text: "Exports in the size each platform wants." },
 ];
 
-export const quote = "I make car reels from the love and passion I have for cars.";
+export const quote = "If a viewer has to work to understand the product, the video isn't finished yet.";

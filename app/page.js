@@ -1,8 +1,10 @@
 import {
   person, mail, socials, hero, glance, launch, results, music, cars, youtube, bts,
-  packages, education, skills, process, quote,
+  packages, skills, process, quote,
 } from "./content";
 import ContactForm from "./ContactForm";
+import Video from "./Video";
+import CountUp from "./CountUp";
 
 const Arrow = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true" className="arrow">
@@ -29,14 +31,6 @@ const icons = {
   Sound: <path d="M3 10v4M7 6v12M11 9v6M15 4v16M19 8v8" />,
   Deliver: <path d="M4 12 20 4l-6 16-3-7zM11 13l9-9" />,
 };
-
-function Video({ item }) {
-  return (
-    <video controls playsInline preload="none" poster={item.poster} aria-label={item.title}>
-      <source src={item.src} type="video/mp4" />
-    </video>
-  );
-}
 
 function Info({ items, label = "More info" }) {
   return (
@@ -104,16 +98,10 @@ export default function Home() {
       <main id="top">
         {/* HERO: PORTFOLIO set across the page, Rayhan in front of it, the name lower left, the facts on the right */}
         <section className="hero" aria-labelledby="hero-h">
-          <svg className="hero__word" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
-            <defs>
-              <linearGradient id="word-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#ef1f34" />
-                <stop offset="0.55" stopColor="#a80f1d" />
-                <stop offset="1" stopColor="#2a070b" />
-              </linearGradient>
-            </defs>
-            <text x="500" y="290" textAnchor="middle" textLength="992" lengthAdjust="spacingAndGlyphs" fill="url(#word-fill)">PORTFOLIO</text>
-          </svg>
+          <p className="hero__word" aria-hidden="true">
+            {"PORTFOLIO".split("").map((c, i) => <span key={i} style={{ "--i": i }}>{c}</span>)}
+          </p>
+          <span className="hero__glow" aria-hidden="true" />
           <div className="hero__photo">
             <img src="/media/rayhan.png" srcSet="/media/rayhan-600.png 600w, /media/rayhan.png 900w" sizes="(max-width: 720px) 86vw, 640px" alt="Rayhan Mirja in a black suit and shirt" width="900" height="1200" fetchPriority="high" />
           </div>
@@ -121,7 +109,7 @@ export default function Home() {
             <div className="hero__left">
               <p className="hello">Hello, I'm</p>
               <h1 id="hero-h">
-                <span className="hero__name">{person.first}<br />{person.last}</span><span className="sr">. </span>
+                <span className="hero__name"><span className="line"><span>{person.first}</span></span><span className="line"><span>{person.last}</span></span></span><span className="sr">. </span>
                 <span className="hero__role">{hero.role}</span>
               </h1>
               <p className="hero__lead">{hero.lead}</p>
@@ -135,7 +123,7 @@ export default function Home() {
               <dl className="stats">
                 {hero.stats.map((s) => (
                   <div key={s.value}>
-                    <dt>{s.value}</dt>
+                    <dt><CountUp value={s.value} /></dt>
                     <dd>{s.label}</dd>
                   </div>
                 ))}
@@ -273,20 +261,16 @@ export default function Home() {
         </section>
 
         {/* THREE COLUMNS: education and skills, process, the quote */}
-        <section className="trio" id="process" aria-label="Education, skills and process">
+        <section className="trio" id="process" aria-label="Skills and process">
           <div className="wrap trio__grid">
             <div className="trio__col">
-              <h2>Education and skills</h2>
-              <p className="label">Education</p>
-              <ul className="edu">
-                {education.map((e) => (
-                  <li key={e.title}>
-                    <span><strong>{e.title}</strong><span>{e.place}</span></span>
-                    <span className="edu__year">{e.year}</span>
-                  </li>
-                ))}
+              <h2>Skills</h2>
+              <ul className="tools">
+                <li><img src="/icons/davinciresolve.svg" alt="" width="28" height="28" loading="lazy" /><span>DaVinci Resolve</span></li>
+                <li><img src="/icons/premiere.svg" alt="" width="28" height="28" loading="lazy" /><span>Premiere Pro</span></li>
+                <li><img src="/icons/photoshop.svg" alt="" width="28" height="28" loading="lazy" /><span>Photoshop</span></li>
+                <li><img src="/icons/claude.svg" alt="" width="28" height="28" loading="lazy" /><span>Claude</span></li>
               </ul>
-              <p className="label">Skills</p>
               <ul className="chips">
                 {skills.map((s) => <li key={s}>{s}</li>)}
               </ul>
