@@ -1,96 +1,169 @@
-// Every line on the site lives here. Facts come from Rayhan's CV answers and the
-// Edit & Grade Breakdown notes in each project folder; nothing is invented.
+// Every line on the site lives here. Facts come from Rayhan's own answers, his Instagram
+// insights (2 Dec 2026) and the Edit & Grade Breakdown notes in each project folder.
 
 export const person = {
   first: "Rayhan",
   last: "Mirja",
   full: "Md. Rayhan Mirja",
-  role: "Video editor",
   city: "Dhaka, Bangladesh",
   email: "rayhanmirja.official@gmail.com",
-  youtube: "https://www.youtube.com/@carfinityco",
 };
 
-export const mail = `mailto:${person.email}?subject=Video%20editing`;
+export const mail = `mailto:${person.email}?subject=Project%20enquiry`;
+
+export const socials = [
+  { name: "X", handle: "@iamrayhanmirja", href: "https://x.com/iamrayhanmirja", icon: "/icons/x.svg", ink: true },
+  { name: "Instagram", handle: "@itsrayhanmirja", href: "https://www.instagram.com/itsrayhanmirja/", icon: "/icons/instagram.svg", ink: true },
+  { name: "Facebook", handle: "itsrayhanmirja", href: "https://www.facebook.com/itsrayhanmirja", icon: "/icons/facebook.svg" },
+];
 
 export const hero = {
-  lead: "I edit car films, music reels and YouTube videos in DaVinci Resolve, and I do the grade and the sound mix myself.",
-  aside: "I edit every video on Carfinity, my car channel.",
+  role: "Motion designer for SaaS and AI launch videos",
+  lead: "Motion design that makes complex products easy to understand. I also cut car films and music videos, all finished in DaVinci Resolve.",
+  aside: "Based in Dhaka. Editing since 2020, motion design for product launches now.",
   stats: [
-    { value: "2020", label: "Started editing, as a hobby" },
-    { value: "11K", label: "Views on one Carfinity video on Facebook" },
-    { value: "9", label: "Edits you can play on this page" },
+    { value: "80K", label: "Views on one Instagram reel" },
+    { value: "13K", label: "Likes on that reel" },
+    { value: "2020", label: "The year I started editing" },
   ],
 };
 
-// type: "wide" 16:9, "four" 4:3
-export const projects = [
+// The at-a-glance row under the hero, one per category
+export const glance = [
+  { n: "01", title: "Launch video", sub: "Motion design for Carfinity", href: "#motion", poster: "/media/thumb-carfinity.jpg" },
+  { n: "02", title: "Smooth Criminal", sub: "Music video, 80K views", href: "#music", poster: "/media/thumb-reel4.jpg" },
+  { n: "03", title: "Japan car reel", sub: "Car film", href: "#cars", poster: "/media/thumb-reel5-16x9.jpg" },
+];
+
+export const launch = {
+  title: "Launch video for Carfinity",
+  meta: "Motion design · 1:08",
+  text: "A launch video for Carfinity, a Bangla car channel. Each line of the voiceover gets its own animated scene: the channel page, car cards flying out of the logo, a chat window and the two hosts.",
+  src: "/media/carfinity-intro-16x9.mp4",
+  poster: "/media/carfinity-intro-16x9.jpg",
+  info: [
+    "16 scenes, each its own Fusion composition, 341 layers in total.",
+    "Every word is a separate Text+ node, keyframed with a blur-in so it lands on the voiceover.",
+    "The channel page, chat window and cards tilt in 3D with keyframed corner pins.",
+    "Sound in Fairlight: the voiceover, a 122 BPM music bed that dips before the drop, and 28 sound effects placed to the sub-frame.",
+    "Delivered at 1920 × 1080, 30 fps.",
+  ],
+};
+
+export const results = {
+  title: "Smooth Criminal on Instagram",
+  note: "One reel, measured by Instagram. 89.3% of the views came from people who don't follow me.",
+  numbers: [
+    { value: "80,612", label: "Views" },
+    { value: "13,360", label: "Likes" },
+    { value: "2,451", label: "Saves" },
+    { value: "1,857", label: "Shares" },
+  ],
+  account: "70,806 views across the account in 30 days, 3 November to 2 December 2026.",
+};
+
+export const music = [
   {
-    n: "01",
-    title: "Japan car reel",
-    meta: "Car reel · 0:16",
-    text: "Every cut sits on a drum hit, and the city names take over a 5×3 grid one tile per frame.",
-    src: "/media/reel5-16x9.mp4",
-    poster: "/media/reel5-16x9.jpg",
-    type: "wide",
-  },
-  {
-    n: "02",
-    title: "Engine-sound reel",
-    meta: "Car reel · 0:30",
-    text: "The shots follow the engine recording. The tach needle drops on each gear shift, and the screen holds black through the silence before the drop.",
-    src: "/media/reel3-16x9.mp4",
-    poster: "/media/reel3-16x9.jpg",
-    type: "wide",
-  },
-  {
-    n: "03",
-    title: "Lyric reel",
-    meta: "Music reel · 0:15",
-    text: "Ten shots, each cut on a sung phrase. The grade is a 12-node teal and orange, and the 45 captions are timed to the frame.",
-    src: "/media/reel2-16x9.mp4",
-    poster: "/media/reel2-16x9.jpg",
-    type: "wide",
-  },
-  {
-    n: "04",
     title: "Smooth Criminal",
-    meta: "Motion graphics · 0:10",
-    text: "Graded black and white, with red as the only colour. The lyrics sit behind Michael, who is cut out with a person matte on every frame.",
+    meta: "Music video · motion graphics · 0:10",
+    text: "Black and white with red as the only colour. The lyrics sit behind Michael, and red outlines follow his silhouette.",
     src: "/media/reel4-4x3.mp4",
     poster: "/media/reel4-4x3.jpg",
-    type: "four",
+    stat: "80,612 views on Instagram",
+    info: [
+      "15 shots cut to the snare at about 118 BPM, with kicks in between.",
+      "An 11-node grade: black and white with a red duotone, plus a halftone texture track.",
+      "A person matte on every frame, used in Fusion so the big lyrics sit behind him.",
+      "Red outlines built from that matte and redrawn on twos.",
+      "Negative flash frames in Difference composite mode, so the red type stays red.",
+    ],
   },
   {
-    n: "05",
     title: "Basanti",
     meta: "2D animation · 0:20",
-    text: "Fifteen AI-generated illustrations turned into cut-out puppet animation, with each lyric set word by word in Fusion.",
+    text: "A lyric animation with a hand-drawn look. Fifteen AI-generated illustrations, animated as cut-out puppets.",
     src: "/media/reel7-16x9.mp4",
     poster: "/media/reel7-16x9.jpg",
-    type: "wide",
+    info: [
+      "The knock, the fall, the push-up and the turn are puppet animation from the drawings.",
+      "Line boil on twos, zoom and motion blur, and a fisheye lens on the peephole shot.",
+      "Each lyric is a nested timeline with one Text+ node per word, composited in Add mode.",
+      "An 8-node grade with one adjustment per named node: exposure, paper white, wall red, ink contrast, saturation, bloom, vignette and grain.",
+    ],
   },
   {
-    n: "06",
-    title: "Carfinity channel intro",
-    meta: "Animated intro · 1:08",
-    text: "The animated opener for my channel, with every word timed to the voiceover over cards, chat bubbles and our own thumbnails.",
-    src: "/media/carfinity-intro-16x9.mp4",
-    poster: "/media/carfinity-intro-16x9.jpg",
-    type: "wide",
+    title: "Lyric reel",
+    meta: "Music video · 0:15",
+    text: "Ten car shots cut on the sung phrases, with captions that build word by word.",
+    src: "/media/reel2-16x9.mp4",
+    poster: "/media/reel2-16x9.jpg",
+    info: [
+      "Holds of 1.5 to 2.5 seconds, each cut on a lyric phrase.",
+      "A Fusion Transform push-in on every shot, with punch zooms and motion blur on the accents.",
+      "120 fps footage conformed to 30 fps for real-frame 4× slow motion.",
+      "A 12-node serial teal and orange grade with glow, grain and a vignette.",
+      "45 Text+ captions in a nested timeline.",
+    ],
   },
 ];
 
-export const verticals = [
-  { title: "Car film, 9:16", src: "/media/car-9x16.mp4", poster: "/media/car-9x16.jpg" },
-  { title: "Car film, behind the edit", src: "/media/bts-9x16.mp4", poster: "/media/bts-9x16.jpg" },
-  { title: "Japan reel, behind the edit", src: "/media/reel5-bts-9x16.mp4", poster: "/media/reel5-bts-9x16.jpg" },
+export const cars = [
+  {
+    title: "Car film",
+    meta: "Car film · 0:47",
+    text: "A moody car edit cut to the music, with sound effects under every move.",
+    src: "/media/car-16x9.mp4",
+    poster: "/media/car-poster.jpg",
+    info: [
+      "A filmic grade inside a 2.39:1 letterbox.",
+      "Adjustment clips and sound effects stacked on their own tracks above the footage.",
+      "Delivered in 16:9 and as a 9:16 vertical cut.",
+    ],
+  },
+  {
+    title: "Japan car reel",
+    meta: "Car reel · 0:16",
+    text: "A Skyline, Tokyo and Kyoto, cut tight to a 110 BPM track.",
+    src: "/media/reel5-16x9.mp4",
+    poster: "/media/reel5-16x9.jpg",
+    info: [
+      "25 graded shots, every cut on a kick, snare or hi-hat hit.",
+      "Transitions built in Resolve: 2-frame white flashes, a match dissolve, exposure burns to white, whips and passing-car wipes.",
+      "JAPAN flashed in five languages for two frames each, then a 5 × 3 grid where each new city takes one tile per frame.",
+      "A film look with soft contrast, highlight roll-off, bloom, halation and grain.",
+    ],
+  },
 ];
 
 export const youtube = [
-  { id: "wqrpCkIse68", title: "The 27-year-old Land Cruiser", meta: "11K views on Facebook, 2.1K on YouTube" },
+  { id: "wqrpCkIse68", title: "The 27-year-old Land Cruiser", meta: "11K views on Facebook" },
   { id: "zYyH6baYFW4", title: "Formula 1 in under 5 minutes", meta: "Explainer" },
-  { id: "6P6TnDfctDc", title: "Toyota Fortuner buyer's review", meta: "First generation, in Bangla" },
+  { id: "6P6TnDfctDc", title: "Toyota Fortuner buyer's review", meta: "In Bangla" },
+];
+
+export const bts = [
+  { title: "Car film, behind the edit", src: "/media/bts-16x9.mp4", poster: "/media/bts-16x9.jpg", type: "wide" },
+  { title: "Car film, behind the edit, 9:16", src: "/media/bts-9x16.mp4", poster: "/media/bts-9x16.jpg", type: "tall" },
+  { title: "Japan reel, behind the edit, 9:16", src: "/media/reel5-bts-9x16.mp4", poster: "/media/reel5-bts-9x16.jpg", type: "tall" },
+];
+
+export const packages = [
+  {
+    name: "Social reel",
+    for: "One 15 to 30 second reel for Instagram, TikTok or Shorts.",
+    items: ["Edit and sound design", "Colour grade", "Animated captions", "9:16 and 16:9 exports"],
+  },
+  {
+    name: "Launch video",
+    featured: true,
+    for: "A 30 to 90 second motion video for a product, app or channel launch.",
+    items: ["Scenes planned from your script or voiceover", "Motion design and kinetic type", "Music and sound design", "Exports for X, LinkedIn, YouTube and your site"],
+  },
+  {
+    name: "Monthly content",
+    for: "Reels and edits every month for brands that post every week.",
+    items: ["A set number of reels a month", "One look across every video", "Planned with you each month"],
+  },
 ];
 
 export const education = [
@@ -100,17 +173,16 @@ export const education = [
 ];
 
 export const skills = [
-  "DaVinci Resolve", "Fusion", "Fairlight", "Colour grading", "Sound design",
-  "Motion graphics", "Captions", "Premiere Pro", "Photoshop", "Claude",
+  "DaVinci Resolve", "Fusion", "Fairlight", "Motion design", "Kinetic type",
+  "Colour grading", "Sound design", "Premiere Pro", "Photoshop", "Claude",
 ];
 
 export const process = [
-  { n: "01", title: "Brief", text: "The reference, the song and the footage, before I open a timeline." },
-  { n: "02", title: "Cut", text: "A rough cut on the beat, then each shot trimmed to the hit it lands on." },
-  { n: "03", title: "Grade", text: "One adjustment per named node, so any change is easy to find later." },
+  { n: "01", title: "Brief", text: "The product, the script or voiceover, and a few references you like." },
+  { n: "02", title: "Scenes", text: "Every line of the script gets a scene before anything moves." },
+  { n: "03", title: "Animate", text: "Fusion comps, keyframed so each word lands on the voice." },
   { n: "04", title: "Sound", text: "Music, effects and the final mix in Fairlight." },
-  { n: "05", title: "Deliver", text: "Exported for YouTube in 16:9, with a 9:16 cut when it is going to Reels or Shorts." },
+  { n: "05", title: "Deliver", text: "Exports in the size each platform wants." },
 ];
 
-// Rayhan's own words from the brief
 export const quote = "I make car reels from the love and passion I have for cars.";

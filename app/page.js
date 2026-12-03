@@ -1,6 +1,8 @@
 import {
-  person, mail, hero, projects, verticals, youtube, education, skills, process, quote,
+  person, mail, socials, hero, glance, launch, results, music, cars, youtube, bts,
+  packages, education, skills, process, quote,
 } from "./content";
+import ContactForm from "./ContactForm";
 
 const Arrow = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true" className="arrow">
@@ -14,19 +16,67 @@ const Spark = () => (
   </svg>
 );
 
+const Check = () => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" className="check">
+    <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 const icons = {
   Brief: <path d="M4 3h8l4 4v14H4zM12 3v4h4M7 11h6M7 15h6" />,
-  Cut: <path d="M6 7a2.5 2.5 0 1 0 0-.01M6 17a2.5 2.5 0 1 0 0-.01M8 8l10 9M8 16 18 7" />,
-  Grade: <path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8zM7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01" />,
+  Scenes: <path d="M3 5h18v14H3zM3 9h18M8 5v4M13 5v4" />,
+  Animate: <path d="M5 19c4-1 6-5 7-8s3-6 7-6M5 19h.01M12 11h.01M19 5h.01" />,
   Sound: <path d="M3 10v4M7 6v12M11 9v6M15 4v16M19 8v8" />,
   Deliver: <path d="M4 12 20 4l-6 16-3-7zM11 13l9-9" />,
 };
 
-function Video({ item, className = "" }) {
+function Video({ item }) {
   return (
-    <video className={className} controls playsInline preload="none" poster={item.poster} aria-label={item.title}>
+    <video controls playsInline preload="none" poster={item.poster} aria-label={item.title}>
       <source src={item.src} type="video/mp4" />
     </video>
+  );
+}
+
+function Info({ items, label = "More info" }) {
+  return (
+    <details className="info">
+      <summary>
+        <span>{label}</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+      </summary>
+      <ul>
+        {items.map((t) => <li key={t}>{t}</li>)}
+      </ul>
+    </details>
+  );
+}
+
+function Head({ id, n, title, sub, children }) {
+  return (
+    <div className="head">
+      {n && <span className="head__n">{n}</span>}
+      <h2 id={id}>{title}</h2>
+      <span className="head__line" />
+      {children || <span className="head__meta">{sub}</span>}
+    </div>
+  );
+}
+
+function Card({ item, ratio = "wide" }) {
+  return (
+    <article className="card">
+      <div className={`frame frame--${ratio}`}>
+        <Video item={item} />
+      </div>
+      <div className="card__body">
+        <p className="card__meta">{item.meta}</p>
+        <h3>{item.title}</h3>
+        {item.stat && <p className="card__stat"><Spark /> {item.stat}</p>}
+        <p className="card__text">{item.text}</p>
+        {item.info && <Info items={item.info} />}
+      </div>
+    </article>
   );
 }
 
@@ -37,39 +87,47 @@ export default function Home() {
       <header className="bar">
         <div className="wrap bar__in">
           <a className="bar__brand" href="#top">
-            <span>{person.role}</span>
-            <span>{person.city.split(",")[0]}, editing since 2020</span>
+            <span>Motion designer</span>
+            <span>&amp; video editor</span>
           </a>
           <nav className="bar__nav" aria-label="Main">
-            <a href="#work">Work</a>
-            <a href="#vertical">Vertical</a>
-            <a href="#process">Process</a>
-            <a href="#contact">Contact</a>
+            <a href="#motion">Motion</a>
+            <a href="#music">Music</a>
+            <a href="#cars">Cars</a>
+            <a href="#behind">Behind the edit</a>
+            <a href="#packages">Packages</a>
           </nav>
-          <a className="bar__cta" href={mail}>
-            Open to work <Spark />
-          </a>
+          <a className="bar__cta" href="#contact">Start a project <Spark /></a>
         </div>
       </header>
 
       <main id="top">
-        {/* HERO: the giant word behind, the car film still in front, the name on the left, facts on the right */}
+        {/* HERO: PORTFOLIO set across the page, Rayhan in front of it, the name lower left, the facts on the right */}
         <section className="hero" aria-labelledby="hero-h">
-          <p className="hero__word" aria-hidden="true">EDITOR</p>
+          <svg className="hero__word" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="word-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#ef1f34" />
+                <stop offset="0.55" stopColor="#a80f1d" />
+                <stop offset="1" stopColor="#2a070b" />
+              </linearGradient>
+            </defs>
+            <text x="500" y="290" textAnchor="middle" textLength="992" lengthAdjust="spacingAndGlyphs" fill="url(#word-fill)">PORTFOLIO</text>
+          </svg>
           <div className="hero__photo">
-            <img src="/media/car-hero.jpg" alt="The red car's wheel, door and mirror in low evening light, from Rayhan's car film" width="600" height="800" fetchPriority="high" />
+            <img src="/media/rayhan.png" srcSet="/media/rayhan-600.png 600w, /media/rayhan.png 900w" sizes="(max-width: 720px) 86vw, 640px" alt="Rayhan Mirja in a black suit and shirt" width="900" height="1200" fetchPriority="high" />
           </div>
           <div className="wrap hero__grid">
             <div className="hero__left">
               <p className="hello">Hello, I'm</p>
               <h1 id="hero-h">
-                <span className="hero__name">{person.first}<br />{person.last}</span>{" "}
-                <span className="hero__role">Video editor in Dhaka</span>
+                <span className="hero__name">{person.first}<br />{person.last}</span><span className="sr">. </span>
+                <span className="hero__role">{hero.role}</span>
               </h1>
               <p className="hero__lead">{hero.lead}</p>
               <div className="actions">
-                <a className="btn btn--red" href={mail}>Email me <Arrow /></a>
-                <a className="btn btn--line" href="#work">Watch the reels</a>
+                <a className="btn btn--red" href="#contact">Start a project <Arrow /></a>
+                <a className="btn btn--line" href="#motion">Watch the launch video</a>
               </div>
             </div>
             <div className="hero__right">
@@ -86,69 +144,81 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SHOWREEL: the car film big */}
-        <section className="band" aria-labelledby="film-h">
+        {/* AT A GLANCE: one card per kind of work */}
+        <section className="band band--glance" id="work" aria-labelledby="work-h">
           <div className="wrap">
-            <div className="head">
-              <h2 id="film-h">The car film</h2>
-              <span className="head__line" />
-              <span className="head__meta">Edit, grade and sound design · 0:47</span>
-            </div>
-            <div className="frame frame--wide">
-              <video controls playsInline preload="none" poster="/media/car-poster.jpg" aria-label="Car film, 47 seconds">
-                <source src="/media/car-16x9.mp4" type="video/mp4" />
-              </video>
-            </div>
-          </div>
-        </section>
-
-        <section className="band" id="work" aria-labelledby="work-h">
-          <div className="wrap">
-            <div className="head">
-              <h2 id="work-h">Selected work</h2>
-              <span className="head__line" />
-              <a className="head__link" href={person.youtube} target="_blank" rel="noopener">Carfinity on YouTube <Arrow /></a>
-            </div>
-            <div className="cards">
-              {projects.map((p) => (
-                <article className="card" key={p.n}>
-                  <div className={`frame ${p.type === "four" ? "frame--four" : "frame--wide"}`}>
-                    <Video item={p} />
-                  </div>
-                  <div className="card__body">
-                    <span className="card__n">{p.n}</span>
-                    <div>
-                      <h3>{p.title}</h3>
-                      <p className="card__meta">{p.meta}</p>
-                      <p className="card__text">{p.text}</p>
-                    </div>
-                  </div>
-                </article>
+            <Head id="work-h" title="Selected work">
+              <span className="head__meta">Motion, music videos and car films</span>
+            </Head>
+            <div className="glance">
+              {glance.map((g) => (
+                <a className="glance__card" href={g.href} key={g.n}>
+                  <span className="glance__img"><img src={g.poster} srcSet={`${g.poster.replace(".jpg", "-320.jpg")} 320w, ${g.poster} 640w`} sizes="(max-width: 720px) 112px, 420px" alt="" width="640" height="360" loading="lazy" /></span>
+                  <span className="glance__row">
+                    <span className="glance__n">{g.n}</span>
+                    <span><span className="glance__title">{g.title}</span><span className="glance__sub">{g.sub}</span></span>
+                    <Arrow />
+                  </span>
+                </a>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="band" id="vertical" aria-labelledby="vertical-h">
-          <div className="wrap vert">
-            <div className="vert__text">
-              <h2 id="vertical-h">Vertical cuts</h2>
-              <p>These are cut at 1080 by 1920 for Reels, Facebook and Shorts. The two breakdowns play the edit above its DaVinci Resolve timeline.</p>
-            </div>
-            {verticals.map((v) => (
-              <div className="frame frame--tall" key={v.src}>
-                <Video item={v} />
+        {/* MOTION DESIGN: the launch video, biggest on the page */}
+        <section className="band" id="motion" aria-labelledby="motion-h">
+          <div className="wrap">
+            <Head id="motion-h" n="01" title="Motion design" sub="Launch videos for products and channels" />
+            <div className="feature">
+              <div className="frame frame--wide feature__video">
+                <Video item={launch} />
               </div>
-            ))}
+              <div className="feature__body">
+                <p className="card__meta">{launch.meta}</p>
+                <h3>{launch.title}</h3>
+                <p className="card__text">{launch.text}</p>
+                <Info items={launch.info} label="How it was made" />
+                <a className="btn btn--red" href="#contact">Get a launch video <Arrow /></a>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="band" id="youtube" aria-labelledby="yt-h">
+        {/* RESULTS: Instagram numbers for the Smooth Criminal reel */}
+        <section className="results" aria-labelledby="results-h">
+          <div className="wrap results__grid">
+            <div>
+              <p className="label">Results</p>
+              <h2 id="results-h">{results.title}</h2>
+              <p className="results__note">{results.note}</p>
+            </div>
+            <dl className="results__nums">
+              {results.numbers.map((r) => (
+                <div key={r.label}><dt>{r.value}</dt><dd>{r.label}</dd></div>
+              ))}
+            </dl>
+            <p className="results__account">{results.account}</p>
+          </div>
+        </section>
+
+        <section className="band" id="music" aria-labelledby="music-h">
           <div className="wrap">
-            <div className="head">
-              <h2 id="yt-h">Carfinity videos</h2>
+            <Head id="music-h" n="02" title="Music videos" sub="Lyrics, mattes and kinetic type" />
+            <div className="cards cards--3">
+              {music.map((m) => <Card item={m} key={m.title} />)}
+            </div>
+          </div>
+        </section>
+
+        <section className="band" id="cars" aria-labelledby="cars-h">
+          <div className="wrap">
+            <Head id="cars-h" n="03" title="Car films" sub="Edit, grade and sound" />
+            <div className="cards cards--2">
+              {cars.map((c) => <Card item={c} key={c.title} />)}
+            </div>
+            <div className="sub-head">
+              <h3>YouTube edits for Carfinity</h3>
               <span className="head__line" />
-              <span className="head__meta">Reviews and explainers in Bangla</span>
             </div>
             <div className="tubes">
               {youtube.map((v) => (
@@ -157,14 +227,47 @@ export default function Home() {
                     <img src={`https://i.ytimg.com/vi/${v.id}/sddefault.jpg`} alt={`Thumbnail of ${v.title}`} width="640" height="480" loading="lazy" />
                   </span>
                   <span className="tube__row">
-                    <span>
-                      <span className="tube__title">{v.title}</span>
-                      <span className="card__meta">{v.meta}</span>
-                    </span>
+                    <span><span className="tube__title">{v.title}</span><span className="card__meta">{v.meta}</span></span>
                     <Arrow />
                   </span>
                 </a>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="band" id="behind" aria-labelledby="behind-h">
+          <div className="wrap">
+            <Head id="behind-h" n="04" title="Behind the edit" sub="The edit above its Resolve timeline" />
+            <div className="bts">
+              {bts.map((b) => (
+                <div className={`frame frame--${b.type}`} key={b.src}>
+                  <Video item={b} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="band" id="packages" aria-labelledby="packages-h">
+          <div className="wrap">
+            <Head id="packages-h" n="05" title="Packages" sub="Priced per project" />
+            <div className="packs">
+              {packages.map((p) => (
+                <article className={`pack${p.featured ? " pack--featured" : ""}`} key={p.name}>
+                  {p.featured && <p className="pack__tag">Most asked for</p>}
+                  <h3>{p.name}</h3>
+                  <p className="pack__for">{p.for}</p>
+                  <ul>{p.items.map((i) => <li key={i}><Check /> {i}</li>)}</ul>
+                  <p className="pack__price">Price on request</p>
+                  <a className={`btn ${p.featured ? "btn--red" : "btn--line"}`} href="#contact">Get a quote <Arrow /></a>
+                </article>
+              ))}
+              <article className="pack pack--custom">
+                <h3>Something else?</h3>
+                <p className="pack__for">If none of these fits, tell me what you have in mind and I'll quote it.</p>
+                <a className="btn btn--line" href="#contact">Describe your project <Arrow /></a>
+              </article>
             </div>
           </div>
         </section>
@@ -204,35 +307,33 @@ export default function Home() {
               <span className="quote__mark" aria-hidden="true">&ldquo;</span>
               <blockquote>{quote}</blockquote>
               <figcaption className="quote__sign">Rayhan</figcaption>
-              <a className="quote__link" href={mail}>Email me about a reel <Arrow /></a>
             </figure>
           </div>
         </section>
 
         <section className="contact" id="contact" aria-labelledby="contact-h">
           <div className="wrap contact__grid">
-            <div>
-              <h2 id="contact-h">Let's work<br />together <Spark /></h2>
-              <p>I'm looking for a full-time editing role in Dhaka, and I take reels and YouTube edits too.</p>
-              <div className="actions"><a className="btn btn--red" href={mail}>Email me <Arrow /></a></div>
+            <div className="contact__intro">
+              <h2 id="contact-h">Let's work together <Spark /></h2>
+              <p>Tell me about the product or the video you need. The form comes straight to my inbox, and I reply by email.</p>
+              <ul className="rows">
+                <li>
+                  <span className="rows__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" /></svg></span>
+                  <a href={mail}>{person.email}</a>
+                </li>
+                {socials.map((s) => (
+                  <li key={s.name}>
+                    <span className="rows__icon"><img className={s.ink ? "ink" : ""} src={s.icon} alt="" width="18" height="18" loading="lazy" /></span>
+                    <a href={s.href} target="_blank" rel="noopener">{s.name} <span className="rows__handle">{s.handle}</span></a>
+                  </li>
+                ))}
+                <li>
+                  <span className="rows__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /></svg></span>
+                  <span>{person.city}</span>
+                </li>
+              </ul>
             </div>
-            <ul className="rows">
-              <li>
-                <span className="rows__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" /></svg></span>
-                <a href={mail}>{person.email}</a>
-              </li>
-              <li>
-                <span className="rows__icon"><img src="/icons/youtube.svg" alt="" width="20" height="14" /></span>
-                <a href={person.youtube} target="_blank" rel="noopener">youtube.com/@carfinityco</a>
-              </li>
-              <li>
-                <span className="rows__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /></svg></span>
-                <span>{person.city}</span>
-              </li>
-            </ul>
-            <div className="screen">
-              <img src="/media/bts-timeline.jpg" alt="The car film's DaVinci Resolve timeline, with stacked video and audio tracks" width="1280" height="720" loading="lazy" />
-            </div>
+            <ContactForm />
           </div>
         </section>
       </main>
@@ -240,6 +341,13 @@ export default function Home() {
       <footer className="foot">
         <div className="wrap foot__in">
           <span>© 2026 {person.full}</span>
+          <span className="foot__social">
+            {socials.map((s) => (
+              <a key={s.name} href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+                <img className={s.ink ? "ink" : ""} src={s.icon} alt="" width="18" height="18" loading="lazy" />
+              </a>
+            ))}
+          </span>
           <span>Product names and logos are trademarks of their owners</span>
         </div>
       </footer>
