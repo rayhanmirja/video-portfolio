@@ -1,5 +1,5 @@
 import {
-  person, mail, socials, hero, glance, launch, results, music, cars, youtube, bts,
+  person, mail, socials, hero, glance, launch, siteReel, results, music, cars, youtube, bts,
   packages, skills, process, quote,
 } from "./content";
 import ContactForm from "./ContactForm";
@@ -53,6 +53,23 @@ function Head({ id, n, title, sub, children }) {
       <h2 id={id}>{title}</h2>
       <span className="head__line" />
       {children || <span className="head__meta">{sub}</span>}
+    </div>
+  );
+}
+
+function Feature({ item, flip = false }) {
+  return (
+    <div className={`feature${flip ? " feature--flip" : ""}`}>
+      <div className="frame frame--wide feature__video">
+        <Video item={item} />
+      </div>
+      <div className="feature__body">
+        <p className="card__meta">{item.meta}</p>
+        <h3>{item.title}</h3>
+        <p className="card__text">{item.text}</p>
+        <Info items={item.info} label="How it was made" />
+        <a className="btn btn--red" href="#contact">Get a launch video <Arrow /></a>
+      </div>
     </div>
   );
 }
@@ -157,18 +174,8 @@ export default function Home() {
         <section className="band" id="motion" aria-labelledby="motion-h">
           <div className="wrap">
             <Head id="motion-h" n="01" title="Motion design" sub="Launch videos for products and channels" />
-            <div className="feature">
-              <div className="frame frame--wide feature__video">
-                <Video item={launch} />
-              </div>
-              <div className="feature__body">
-                <p className="card__meta">{launch.meta}</p>
-                <h3>{launch.title}</h3>
-                <p className="card__text">{launch.text}</p>
-                <Info items={launch.info} label="How it was made" />
-                <a className="btn btn--red" href="#contact">Get a launch video <Arrow /></a>
-              </div>
-            </div>
+            <Feature item={launch} />
+            <Feature item={siteReel} flip />
           </div>
         </section>
 

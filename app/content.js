@@ -50,6 +50,21 @@ export const launch = {
   ],
 };
 
+export const siteReel = {
+  title: "Launch reel for this site",
+  meta: "Motion design · 0:24",
+  text: "A 24 second launch reel for this portfolio, made as one continuous camera move. A button becomes a code editor, the editor becomes a desktop frame, and the real site builds inside it, cut to the beat.",
+  src: "/media/site-reel-16x9.mp4",
+  poster: "/media/site-reel-16x9.jpg",
+  info: [
+    "Built in HyperFrames, HTML and GSAP rendered to video, on one timeline from the first frame to the last.",
+    "The site footage is real. It was filmed in a headless browser with the page's clock frozen and stepped one frame at a time, so every animation lands exactly.",
+    "The code on screen is the site's own: the hero markup from page.js and a counter that runs to its 1,315 lines.",
+    "Every cut sits on a hit in the track, from the click at 2.5 seconds to the drop at 22.3.",
+    "Delivered at 1920 × 1080, 30 fps.",
+  ],
+};
+
 export const results = {
   title: "Smooth Criminal on Instagram",
   note: "One reel, measured by Instagram. 89.3% of the views came from people who don't follow me.",
