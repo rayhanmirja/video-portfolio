@@ -4,6 +4,7 @@ import { useState } from "react";
 
 // Posts to the site's own /api/contact, which forwards the message to Rayhan's inbox.
 const ENDPOINT = "/api/contact";
+const TO = "rayhanmirja.official@gmail.com";
 
 const fields = {
   name: "Write your name.",
@@ -14,6 +15,14 @@ const fields = {
 export default function ContactForm() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
+  const [draft, setDraft] = useState(null);
+
+  // If the server can't send, the visitor can still send the same message from their own email app.
+  const mailto = draft
+    ? `mailto:${TO}?subject=${encodeURIComponent(`Portfolio enquiry: ${draft.need || "project"}`)}&body=${encodeURIComponent(
+        `${draft.message}\n\nName: ${draft.name}\nWhat I need: ${draft.need || ""}${draft.budget ? `\nBudget: ${draft.budget}` : ""}`
+      )}`
+    : `mailto:${TO}`;
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -29,6 +38,7 @@ export default function ContactForm() {
       return;
     }
     if (data._honey) return;
+    setDraft(data);
     setStatus("sending");
     try {
       const res = await fetch(ENDPOINT, {
@@ -99,8 +109,11 @@ export default function ContactForm() {
           {status === "sending" ? "Sending" : "Send message"}
         </button>
         <p className="form__status" role="status">
-          {status === "failed" && <>That didn't go through. Please email me at <a href="mailto:rayhanmirja.official@gmail.com">rayhanmirja.official@gmail.com</a>.</>}
+          {status === "failed" && <>The form couldn't send it. Your message is still here, so you can send it from your own email app.</>}
         </p>
+        {status === "failed" && (
+          <a className="btn btn--line" href={mailto}>Open in my email app</a>
+        )}
       </div>
     </form>
   );
