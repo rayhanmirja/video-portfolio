@@ -1,5 +1,5 @@
 import {
-  person, mail, socials, hero, glance, launch, siteReel, results, music, cars, youtube, bts,
+  person, mail, socials, hero, glance, launch, siteReel, results, music, onMyWay, cars, youtube, bts,
   packages, skills, process, quote,
 } from "./content";
 import ContactForm from "./ContactForm";
@@ -57,10 +57,10 @@ function Head({ id, n, title, sub, children }) {
   );
 }
 
-function Feature({ item, flip = false }) {
+function Feature({ item, flip = false, ratio = "wide", cta = "Get a launch video" }) {
   return (
-    <div className={`feature${flip ? " feature--flip" : ""}`}>
-      <div className="frame frame--wide feature__video">
+    <div className={`feature${flip ? " feature--flip" : ""}${ratio === "square" ? " feature--square" : ""}`}>
+      <div className={`frame frame--${ratio} feature__video`}>
         <Video item={item} />
       </div>
       <div className="feature__body">
@@ -68,7 +68,7 @@ function Feature({ item, flip = false }) {
         <h3>{item.title}</h3>
         <p className="card__text">{item.text}</p>
         <Info items={item.info} label="How it was made" />
-        <a className="btn btn--red" href="#contact">Get a launch video <Arrow /></a>
+        <a className="btn btn--red" href="#contact">{cta} <Arrow /></a>
       </div>
     </div>
   );
@@ -202,6 +202,7 @@ export default function Home() {
             <div className="cards cards--3">
               {music.map((m) => <Card item={m} key={m.title} />)}
             </div>
+            <Feature item={onMyWay} ratio="square" cta="Start a project" />
           </div>
         </section>
 

@@ -78,6 +78,23 @@ export const results = {
   account: "70,806 views across the account in 30 days, 3 November to 2 December 2026.",
 };
 
+export const onMyWay = {
+  title: "On My Way",
+  meta: "Music video · UI motion design · 0:34",
+  text: "A lyric edit told through screens. A calendar, a browser with a spinning globe, story bubbles, newspapers, a search page and a street map, with the lyrics typed on the vocal.",
+  src: "/media/reel10-1x1.mp4",
+  poster: "/media/reel10-1x1.jpg",
+  info: [
+    "Built in After Effects. Every screen is its own comp, and each shot is a 3D camera on a null rig over the screen, so every move stays keyframed and editable in the graph editor.",
+    "The typing is timed to the vocal, word by word.",
+    "The screens nest inside each other: the desktop holds the stories row, the stories open onto the newspaper, and the newspaper leads into the search card.",
+    "Every photo sits in a fit-to-fill precomp, so a new picture drops in with Replace Footage.",
+    "The lens reveal runs off one radius slider that drives both the mask and the rim, so the stroke stays clean at any size.",
+    "No grade. The reel is all UI, so the colour is set in the designs.",
+    "Delivered at 1080 × 1920, 30 fps.",
+  ],
+};
+
 export const music = [
   {
     title: "Smooth Criminal",
