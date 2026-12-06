@@ -1,5 +1,5 @@
 import {
-  person, mail, socials, hero, glance, launch, siteReel, results, music, onMyWay, cars, youtube, bts,
+  person, mail, socials, hero, glance, launch, siteReel, results, music, onMyWay, spiderMan, cars, youtube, bts,
   packages, skills, process, quote,
 } from "./content";
 import ContactForm from "./ContactForm";
@@ -203,6 +203,7 @@ export default function Home() {
               {music.map((m) => <Card item={m} key={m.title} />)}
             </div>
             <Feature item={onMyWay} ratio="square" cta="Start a project" />
+            <Feature item={spiderMan} flip cta="Start a project" />
           </div>
         </section>
 

@@ -95,6 +95,23 @@ export const onMyWay = {
   ],
 };
 
+export const spiderMan = {
+  title: "Spider-Man edit",
+  meta: "Fan edit · edit and grade · 0:32",
+  text: "Homecoming, Far From Home and No Way Home in 32 seconds. A dialogue montage whips into the title, then the action is cut on the beat, with flash frames on the big hits.",
+  src: "/media/reel11-16x9.mp4",
+  poster: "/media/reel11-16x9.jpg",
+  info: [
+    "60 shots, every clip conformed to 29.97 first, so each cut lands on the exact frame of the beat.",
+    "Movement carries across the cuts: falls follow falls and swings follow swings.",
+    "A whip pan into the title, built in Fusion with keyed transforms, motion blur, a directional smear and a warm flare.",
+    "Flash frames on the hits: a warm blow-out, a cyan hit, a yellow push-in and a green flash-in, each its own Fusion comp.",
+    "A 15-node grade. Exposure and white balance are matched shot by shot, then skin warmth, teal shadows and suit red run in parallel, with a halation glow on a layer mixer, a vignette and grain.",
+    "Subtitles follow the voice, not the picture, set in a serif with a hard drop shadow.",
+    "Delivered at 1920 × 1080, 29.97 fps.",
+  ],
+};
+
 export const music = [
   {
     title: "Smooth Criminal",
