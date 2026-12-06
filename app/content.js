@@ -210,6 +210,7 @@ export const youtube = [
 
 export const bts = [
   { title: "Car film, behind the edit", src: "/media/bts-16x9.mp4", poster: "/media/bts-16x9.jpg", type: "wide" },
+  { title: "On My Way, behind the edit in After Effects, 9:16", src: "/media/reel10-bts-9x16.mp4", poster: "/media/reel10-bts-9x16.jpg", type: "tall" },
   { title: "Car film, behind the edit, 9:16", src: "/media/bts-9x16.mp4", poster: "/media/bts-9x16.jpg", type: "tall" },
   { title: "Japan reel, behind the edit, 9:16", src: "/media/reel5-bts-9x16.mp4", poster: "/media/reel5-bts-9x16.jpg", type: "tall" },
 ];

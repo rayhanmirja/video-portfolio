@@ -236,7 +236,7 @@ export default function Home() {
 
         <section className="band" id="behind" aria-labelledby="behind-h">
           <div className="wrap">
-            <Head id="behind-h" n="04" title="Behind the edit" sub="The edit above its Resolve timeline" />
+            <Head id="behind-h" n="04" title="Behind the edit" sub="The edit above its timeline, in Resolve and After Effects" />
             <div className="bts">
               {bts.map((b) => (
                 <div className={`frame frame--${b.type}`} key={b.src}>
@@ -278,6 +278,7 @@ export default function Home() {
               <ul className="tools">
                 <li><img src="/icons/davinciresolve.svg" alt="" width="28" height="28" loading="lazy" /><span>DaVinci Resolve</span></li>
                 <li><img src="/icons/premiere.svg" alt="" width="28" height="28" loading="lazy" /><span>Premiere Pro</span></li>
+                <li><img src="/icons/aftereffects.svg" alt="" width="28" height="28" loading="lazy" /><span>After Effects</span></li>
                 <li><img src="/icons/photoshop.svg" alt="" width="28" height="28" loading="lazy" /><span>Photoshop</span></li>
                 <li><img src="/icons/claude.svg" alt="" width="28" height="28" loading="lazy" /><span>Claude</span></li>
               </ul>
