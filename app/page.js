@@ -1,5 +1,5 @@
 import {
-  person, mail, socials, hero, glance, launch, siteReel, results, music, onMyWay, spiderMan, cars, youtube, bts,
+  person, mail, socials, hero, glance, launch, siteReel, goodMorning, results, music, onMyWay, spiderMan, cars, youtube, bts,
   packages, skills, process, quote,
 } from "./content";
 import ContactForm from "./ContactForm";
@@ -176,6 +176,7 @@ export default function Home() {
             <Head id="motion-h" n="01" title="Motion design" sub="Launch videos for products and channels" />
             <Feature item={launch} />
             <Feature item={siteReel} flip />
+            <Feature item={goodMorning} cta="Start a project" />
           </div>
         </section>
 

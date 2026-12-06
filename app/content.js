@@ -66,6 +66,23 @@ export const siteReel = {
   ],
 };
 
+export const goodMorning = {
+  title: "Good morning, Rayhan Mirja",
+  meta: "Motion design · UI animation · 0:11",
+  text: "An AI chat greeting animated beat by beat. The logo lands, the greeting writes on, a question types out and the answer streams in before it folds into the punchline.",
+  src: "/media/reel12-16x9.mp4",
+  poster: "/media/reel12-16x9.jpg",
+  info: [
+    "Built on the Fusion page as five comps, one per beat, so any beat can be re-timed without touching the others.",
+    "The UI is drawn on a 3840 × 2160 canvas so the push-ins stay sharp, and one camera Transform does every push, whip and tilt with motion blur on.",
+    "The logo comes in as a comet: a hot dot on a curved path with a 360° shutter, its tail stacked from time-delayed copies.",
+    "The question types on a stepped curve that copies a real typing rhythm, with the caret riding along.",
+    "The answer streams in with an orange glow on the newest characters, then a ripple and a squeeze fold it into the punchline.",
+    "No grade. It's UI on black, so the colours are set in the comps.",
+    "Delivered at 1920 × 1080, 30 fps.",
+  ],
+};
+
 export const results = {
   title: "Smooth Criminal on Instagram",
   note: "One reel, measured by Instagram. 89.3% of the views came from people who don't follow me.",
