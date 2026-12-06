@@ -22,8 +22,8 @@ export const hero = {
   lead: "Motion design that makes complex products easy to understand. I also cut car films and music videos, all finished in DaVinci Resolve.",
   aside: "Based in Dhaka. Editing since 2020, motion design for product launches now.",
   stats: [
-    { value: "80K", label: "Views on one Instagram reel" },
-    { value: "13K", label: "Likes on that reel" },
+    { value: "134K", label: "Views on one Instagram reel" },
+    { value: "21K", label: "Likes on that reel" },
     { value: "2020", label: "The year I started editing" },
   ],
 };
@@ -31,7 +31,7 @@ export const hero = {
 // The at-a-glance row under the hero, one per category
 export const glance = [
   { n: "01", title: "Launch video", sub: "Motion design for Carfinity", href: "#motion", poster: "/media/thumb-carfinity.jpg" },
-  { n: "02", title: "Smooth Criminal", sub: "Music video, 80K views", href: "#music", poster: "/media/thumb-reel4.jpg" },
+  { n: "02", title: "Smooth Criminal", sub: "Music video, 134K views", href: "#music", poster: "/media/thumb-reel4.jpg" },
   { n: "03", title: "Japan car reel", sub: "Car film", href: "#cars", poster: "/media/thumb-reel5-16x9.jpg" },
 ];
 
@@ -85,12 +85,12 @@ export const goodMorning = {
 
 export const results = {
   title: "Smooth Criminal on Instagram",
-  note: "One reel, measured by Instagram. 89.3% of the views came from people who don't follow me.",
+  note: "One reel, measured by Instagram. 88% of the views came from people who don't follow me.",
   numbers: [
-    { value: "80,612", label: "Views" },
-    { value: "13,360", label: "Likes" },
-    { value: "2,451", label: "Saves" },
-    { value: "1,857", label: "Shares" },
+    { value: "134,744", label: "Views" },
+    { value: "21,819", label: "Likes" },
+    { value: "3,730", label: "Saves" },
+    { value: "3,009", label: "Shares" },
   ],
   account: "70,806 views across the account in 30 days, 3 November to 2 December 2026.",
 };
@@ -136,7 +136,7 @@ export const music = [
     text: "Black and white with red as the only colour. The lyrics sit behind Michael, and red outlines follow his silhouette.",
     src: "/media/reel4-4x3.mp4",
     poster: "/media/reel4-4x3.jpg",
-    stat: "80,612 views on Instagram",
+    stat: "134,744 views on Instagram",
     info: [
       "15 shots cut to the snare at about 118 BPM, with kicks in between.",
       "An 11-node grade: black and white with a red duotone, plus a halftone texture track.",
